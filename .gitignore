@@ -22,3 +22,6 @@ chroma_db/
 .coverage
 
 data/chroma_db/
+
+data/smartdesk.db
+data/smartdesk.db-*

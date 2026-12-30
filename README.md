@@ -1,10 +1,11 @@
-
 # SmartDesk AI
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
 ![LangChain](https://img.shields.io/badge/LangChain-Framework-green)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agents-purple)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_Database-orange)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57)
 ![Status](https://img.shields.io/badge/Status-Em_desenvolvimento-yellow)
 
 ## Sobre o projeto
@@ -12,21 +13,24 @@
 O SmartDesk AI é um sistema inteligente de automação de
 atendimento e suporte técnico, desenvolvido com Inteligência
 Artificial Generativa, Large Language Models (LLMs),
-RAG (Retrieval-Augmented Generation) e agentes de IA.
+Retrieval-Augmented Generation (RAG) e agentes de IA.
 
-O projeto tem como objetivo automatizar a análise de chamados,
-classificar problemas técnicos, consultar uma base de conhecimento
-e gerar respostas contextualizadas para auxiliar no atendimento
-ao cliente e na tomada de decisão das equipes de suporte.
+O sistema é capaz de interpretar solicitações de clientes,
+classificar chamados, consultar uma base de conhecimento,
+gerar respostas contextualizadas, registrar chamados,
+consultar protocolos e manter o contexto de uma conversa.
+
+A proposta é integrar inteligência artificial a sistemas
+tradicionais, permitindo que um agente não apenas gere
+respostas, mas também execute ações por meio de ferramentas.
 
 ## Problema
 
-Equipes de suporte técnico recebem diariamente chamados que
-precisam ser analisados, classificados e direcionados.
+Equipes de suporte técnico recebem diariamente chamados
+que precisam ser analisados, classificados e direcionados.
 
 Esse processo pode demandar tempo, gerar inconsistências
-na classificação e dificultar a identificação de soluções
-já documentadas.
+e dificultar a identificação de soluções já documentadas.
 
 O SmartDesk AI propõe uma solução baseada em IA para
 auxiliar na automação dessas atividades.
@@ -35,11 +39,13 @@ auxiliar na automação dessas atividades.
 
 - Automatizar a classificação de chamados técnicos.
 - Identificar categorias, prioridades e usuários afetados.
-- Identificar a necessidade de atendimento humano.
 - Recuperar informações relevantes de documentos técnicos.
 - Gerar respostas fundamentadas na base de conhecimento.
 - Reduzir o risco de alucinações das LLMs.
-- Integrar agentes de IA com ferramentas e APIs externas.
+- Implementar agentes com seleção dinâmica de ferramentas.
+- Registrar e consultar chamados em banco de dados.
+- Manter o contexto durante o atendimento.
+- Integrar agentes de IA com APIs e sistemas externos.
 - Automatizar fluxos de atendimento.
 
 ## Tecnologias utilizadas
@@ -49,52 +55,81 @@ auxiliar na automação dessas atividades.
 | Python 3.12 | Linguagem de programação |
 | Google Gemini | Modelo de linguagem generativa |
 | Google Gen AI SDK | Integração com a API do Gemini |
-| LangChain | Processamento e fragmentação de documentos |
+| LangChain | Construção de agentes e processamento de documentos |
+| LangGraph | Orquestração do agente e memória conversacional |
 | Gemini Embeddings | Representação vetorial de textos |
 | ChromaDB | Banco de dados vetorial |
+| SQLite | Persistência de chamados |
 | Pydantic | Estruturação e validação de dados |
 | Python-dotenv | Gerenciamento de variáveis de ambiente |
 | Git e GitHub | Controle de versão |
 
 ### Tecnologias planejadas
 
-- LangChain Agents
 - FastAPI
+- Uvicorn
 - n8n
 - Streamlit
 - Pytest
 
 ## Funcionalidades
 
-- [x] Configuração do ambiente de desenvolvimento.
 - [x] Integração com a API do Google Gemini.
-- [x] Engenharia de prompts (Prompt Engineering).
+- [x] Engenharia de prompts.
 - [x] Classificação automática de chamados.
-- [x] Identificação de categorias e prioridades.
 - [x] Validação de respostas com Pydantic.
-- [x] Carregamento de documentos técnicos.
-- [x] Fragmentação de documentos (Chunking).
+- [x] Carregamento e fragmentação de documentos.
 - [x] Geração de embeddings.
-- [x] Armazenamento vetorial persistente com ChromaDB.
+- [x] Armazenamento vetorial com ChromaDB.
 - [x] Busca semântica.
 - [x] Pipeline RAG.
 - [x] Geração de respostas com indicação de fontes.
-- [ ] Agente de IA com abordagem ReAct.
-- [ ] Integração com ferramentas externas.
-- [ ] Desenvolvimento de API REST com FastAPI.
+- [x] Agente de IA com abordagem ReAct.
+- [x] Tool Calling.
+- [x] Seleção dinâmica de ferramentas.
+- [x] Persistência de chamados com SQLite.
+- [x] Registro automático de chamados mediante solicitação.
+- [x] Consulta de chamados por protocolo.
+- [x] Memória conversacional de curto prazo.
+- [x] Separação de contextos por sessão.
+- [x] Guardrails baseados em prompts.
+- [x] Tratamento básico de erros.
+- [ ] API REST com FastAPI.
+- [ ] Integração com sistemas externos.
 - [ ] Automação de fluxos com n8n.
 - [ ] Interface interativa com Streamlit.
 - [ ] Testes automatizados.
 - [ ] Documentação final.
+
+## Arquitetura do sistema
+
+```mermaid
+flowchart TD
+    A[Solicitação do cliente] --> B[Agente ReAct]
+    B <--> M[Memória conversacional]
+    B --> C[Classificação de chamados]
+    B --> D[Consulta à base de conhecimento]
+    B --> E[Registro de chamados]
+    B --> F[Consulta de protocolos]
+    C --> G[Gemini e Pydantic]
+    D --> H[Pipeline RAG]
+    H <--> I[(ChromaDB)]
+    E --> G
+    E --> J[(SQLite)]
+    F --> J
+    G --> K[Resultados das ferramentas]
+    H --> K
+    J --> K
+    K --> B
+    B --> L[Resposta final]
+```
 
 ## Classificação inteligente de chamados
 
 O sistema utiliza uma LLM para interpretar solicitações
 de clientes e retornar informações estruturadas em JSON.
 
-A validação dos dados é realizada utilizando Pydantic,
-garantindo que a resposta siga a estrutura definida
-pela aplicação.
+A validação dos dados é realizada utilizando Pydantic.
 
 ### Exemplo de entrada
 
@@ -108,7 +143,7 @@ pela aplicação.
     "categoria": "Telefonia",
     "prioridade": "Alta",
     "usuarios_afetados": 5,
-    "resumo": "Cinco funcionários estão sem conseguir realizar chamadas desde ontem, com a internet funcionando normalmente.",
+    "resumo": "Cinco funcionários estão sem conseguir realizar chamadas.",
     "requer_atendimento_humano": true
 }
 ```
@@ -126,7 +161,7 @@ a confiabilidade das informações geradas pela IA.
 
 ```mermaid
 flowchart TD
-    A[Documentos técnicos] --> B[Carregamento dos documentos]
+    A[Documentos técnicos] --> B[Carregamento]
     B --> C[Chunking com LangChain]
     C --> D[Gemini Embeddings]
     D --> E[(ChromaDB)]
@@ -136,17 +171,11 @@ flowchart TD
     H --> I[Recuperação de documentos]
     I --> J[Construção do contexto]
     F --> J
-    J --> K[Google Gemini LLM]
+    J --> K[Google Gemini]
     K --> L[Resposta contextualizada e fontes]
 ```
 
-### Processamento dos documentos
-
-Os documentos técnicos são carregados e divididos
-em pequenos trechos utilizando o
-RecursiveCharacterTextSplitter do LangChain.
-
-Configurações utilizadas:
+### Configurações utilizadas
 
 - Tamanho dos chunks: 500 caracteres.
 - Sobreposição: 50 caracteres.
@@ -154,15 +183,9 @@ Configurações utilizadas:
 - Métrica de distância: cosseno.
 - Quantidade inicial de trechos recuperados: 3.
 
-Os embeddings são armazenados de forma persistente
-no ChromaDB, permitindo a reutilização dos vetores
-sem a necessidade de reprocessar os documentos
-a cada execução.
-
 ### Base de conhecimento
 
-A base de conhecimento é composta por documentos
-técnicos organizados nas seguintes categorias:
+A documentação técnica está organizada nas categorias:
 
 - Autenticação.
 - Hardware.
@@ -170,46 +193,149 @@ técnicos organizados nas seguintes categorias:
 - Software.
 - Telefonia.
 
-### Geração de respostas
+## Agente de IA com ReAct
 
-A solicitação do cliente é convertida em um embedding
-e comparada com os vetores armazenados no ChromaDB.
-
-Os trechos recuperados são enviados ao modelo de
-linguagem como contexto para a geração da resposta.
-
-O sistema é orientado a:
-
-- Utilizar as informações da documentação técnica.
-- Considerar verificações já realizadas pelo cliente.
-- Apresentar procedimentos organizados em etapas.
-- Evitar a criação de informações não documentadas.
-- Identificar a necessidade de atendimento humano.
-- Informar as fontes consultadas.
-- Reconhecer quando o contexto é insuficiente.
-
-## Arquitetura planejada do agente de IA
-
-A próxima etapa do projeto consiste na implementação
-de um agente baseado na abordagem ReAct
+O SmartDesk AI utiliza um agente construído com LangChain
+e LangGraph, seguindo a abordagem ReAct
 (Reasoning and Acting).
 
-O agente poderá selecionar ferramentas, executar
-ações e avaliar os resultados obtidos de acordo
-com a solicitação recebida.
+O agente interpreta a solicitação, seleciona ferramentas,
+observa os resultados obtidos e determina se precisa
+executar novas ações antes de apresentar a resposta final.
 
 ```mermaid
 flowchart TD
-    A[Solicitação do cliente] --> B[Agente de IA - ReAct]
-    B --> C[Ferramenta de classificação]
-    B --> D[Ferramenta de consulta RAG]
-    B --> E[Ferramentas e APIs externas]
-    C --> F[Resultados das ferramentas]
-    D --> F
-    E --> F
+    A[Solicitação] --> B[Agente de IA]
+    B --> C{Necessita de ferramenta?}
+    C -->|Sim| D[Selecionar ferramenta]
+    D --> E[Executar ferramenta]
+    E --> F[Observar resultado]
     F --> B
-    B --> G[Resposta final]
+    C -->|Não| G[Resposta final]
 ```
+
+### Tool Calling
+
+As funcionalidades do sistema são disponibilizadas ao
+agente por meio de ferramentas definidas com o
+decorador `@tool` do LangChain.
+
+| Ferramenta | Responsabilidade |
+|---|---|
+| classify_ticket_tool | Classificar chamados técnicos |
+| search_knowledge_base_tool | Consultar documentação utilizando RAG |
+| create_ticket_tool | Classificar e registrar chamados |
+| get_ticket_tool | Consultar chamados por protocolo |
+
+O modelo pode selecionar uma ou mais ferramentas
+de acordo com a necessidade da solicitação.
+
+## Persistência de chamados
+
+O SQLite é utilizado para armazenar os chamados
+registrados pelo agente.
+
+Cada chamado possui um identificador único utilizado
+como número de protocolo.
+
+### Estrutura da tabela tickets
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| descricao | TEXT |
+| categoria | TEXT |
+| prioridade | TEXT |
+| usuarios_afetados | INTEGER |
+| resumo | TEXT |
+| requer_atendimento_humano | INTEGER |
+| status | TEXT |
+| criado_em | DATETIME |
+
+Os registros permanecem disponíveis mesmo após
+o encerramento da aplicação.
+
+## Memória conversacional
+
+O agente utiliza o InMemorySaver do LangGraph para
+armazenar o estado das conversas durante a execução.
+
+Cada conversa possui um identificador único
+(thread_id), permitindo separar os contextos
+de diferentes sessões.
+
+A memória permite:
+
+- Recuperar informações apresentadas anteriormente.
+- Interpretar confirmações do usuário.
+- Manter o contexto técnico durante o atendimento.
+- Recuperar protocolos mencionados na conversa.
+- Evitar solicitações repetidas de informações.
+
+A memória é temporária e permanece disponível
+enquanto o processo da aplicação estiver ativo.
+
+## Exemplo de atendimento
+
+Exemplo ilustrativo de uma conversa com o agente:
+
+**Cliente:**
+
+Meu computador não está ligando.
+
+**SmartDesk AI:**
+
+Verifique o cabo de alimentação e a conexão com
+a tomada. Deseja registrar um chamado de suporte?
+
+**Cliente:**
+
+Sim, pode registrar.
+
+**Ferramenta executada:**
+
+`create_ticket_tool`
+
+**SmartDesk AI:**
+
+Seu chamado foi registrado com sucesso.
+
+- Protocolo: 1
+- Categoria: Hardware
+- Status: Aberto
+
+**Cliente:**
+
+Qual é o status dele?
+
+**Ferramenta executada:**
+
+`get_ticket_tool`
+
+**SmartDesk AI:**
+
+O chamado de protocolo 1 encontra-se aberto.
+
+## Guardrails e boas práticas
+
+O agente possui instruções de comportamento destinadas
+a reduzir ações indevidas e respostas inconsistentes.
+
+- Não inventar procedimentos técnicos.
+- Não inventar números de protocolo.
+- Não solicitar senhas ou credenciais confidenciais.
+- Não prometer prazos sem confirmação.
+- Solicitar autorização para registrar chamados.
+- Evitar registros duplicados.
+- Confirmar ações somente após o retorno das ferramentas.
+- Reconhecer quando a documentação é insuficiente.
+- Limitar a quantidade de etapas de execução do agente.
+- Utilizar consultas SQL parametrizadas.
+- Armazenar credenciais em variáveis de ambiente.
+- Excluir bancos de dados locais e credenciais do Git.
+
+As restrições de comportamento baseadas em prompts
+não substituem controles determinísticos de segurança.
 
 ## Estrutura do projeto
 
@@ -217,14 +343,17 @@ flowchart TD
 smartdesk-ai/
 ├── data/
 │   ├── chroma_db/
-│   └── knowledge_base/
-│       ├── autenticacao.txt
-│       ├── hardware.txt
-│       ├── internet.txt
-│       ├── software.txt
-│       └── telefonia.txt
+│   ├── knowledge_base/
+│   │   ├── autenticacao.txt
+│   │   ├── hardware.txt
+│   │   ├── internet.txt
+│   │   ├── software.txt
+│   │   └── telefonia.txt
+│   └── smartdesk.db
 ├── src/
+│   ├── agent.py
 │   ├── classifier.py
+│   ├── database.py
 │   ├── document_loader.py
 │   ├── embeddings.py
 │   ├── llm.py
@@ -232,6 +361,7 @@ smartdesk-ai/
 │   ├── rag.py
 │   ├── retriever.py
 │   ├── schemas.py
+│   ├── tools.py
 │   └── vector_store.py
 ├── .env.example
 ├── .gitignore
@@ -239,19 +369,25 @@ smartdesk-ai/
 └── requirements.txt
 ```
 
+Os arquivos de banco de dados são gerados localmente
+durante a execução e não são versionados.
+
 ### Responsabilidade dos módulos
 
 | Arquivo | Responsabilidade |
 |---|---|
-| llm.py | Comunicação com a API do Gemini |
-| prompts.py | Definição dos prompts utilizados |
-| schemas.py | Estruturação e validação de dados |
+| agent.py | Orquestração do agente e memória conversacional |
 | classifier.py | Classificação de chamados |
+| database.py | Persistência e consulta de chamados |
 | document_loader.py | Carregamento e fragmentação de documentos |
-| embeddings.py | Geração de representações vetoriais |
-| vector_store.py | Indexação e armazenamento dos vetores |
-| retriever.py | Recuperação de documentos por busca semântica |
+| embeddings.py | Geração de embeddings |
+| llm.py | Comunicação com a API do Gemini |
+| prompts.py | Definição dos prompts |
 | rag.py | Geração de respostas contextualizadas |
+| retriever.py | Busca semântica |
+| schemas.py | Validação e estruturação de dados |
+| tools.py | Ferramentas disponíveis para o agente |
+| vector_store.py | Indexação e armazenamento vetorial |
 
 ## Como executar o projeto
 
@@ -296,8 +432,8 @@ python -m pip install -r requirements.txt
 
 ### 5. Configurar as variáveis de ambiente
 
-Crie um arquivo chamado `.env` na raiz do projeto,
-utilizando o arquivo `.env.example` como referência.
+Crie um arquivo `.env` na raiz do projeto utilizando
+o `.env.example` como referência.
 
 ```env
 GEMINI_API_KEY=sua_chave_de_api
@@ -313,66 +449,83 @@ https://aistudio.google.com/apikey
 python src/vector_store.py
 ```
 
-O banco vetorial será criado automaticamente
-na pasta `data/chroma_db/`.
+### 7. Inicializar o banco de dados
 
-### 7. Executar a classificação de chamados
+```bash
+python src/database.py
+```
+
+### 8. Executar o agente
+
+```bash
+python src/agent.py
+```
+
+### Comandos disponíveis durante o atendimento
+
+| Comando | Função |
+|---|---|
+| nova | Inicia uma nova conversa |
+| sair | Encerra o atendimento |
+
+### Executar módulos individualmente
 
 ```bash
 python src/classifier.py
-```
-
-### 8. Executar a busca semântica
-
-```bash
 python src/retriever.py
-```
-
-### 9. Executar o pipeline RAG
-
-```bash
 python src/rag.py
+python src/tools.py
 ```
 
 ## Testes e validações
 
-Durante o desenvolvimento, são realizados testes
-manuais para verificar o comportamento dos módulos
-e a qualidade das respostas geradas.
+Foram realizados testes manuais durante
+o desenvolvimento do sistema.
 
-Os principais critérios de avaliação são:
+### Seleção de ferramentas
 
-- Correção da classificação dos chamados.
-- Identificação adequada da prioridade.
-- Validação da estrutura JSON.
-- Relevância dos documentos recuperados.
-- Coerência das respostas com a documentação.
-- Identificação das fontes consultadas.
-- Comportamento diante de informações insuficientes.
+- Classificação isolada de chamados.
+- Consulta isolada à documentação.
+- Utilização combinada de ferramentas.
+- Conversas sem necessidade de ferramentas.
+- Solicitações fora da base de conhecimento.
 
-A implementação de testes automatizados está
-prevista nas próximas etapas do projeto.
+### Persistência de chamados
 
-## Segurança e boas práticas
+- Registro de novos chamados.
+- Consulta de protocolos existentes.
+- Consulta de protocolos inexistentes.
+- Comportamento diante de solicitações sem autorização.
+- Registro combinado com orientação técnica.
 
-- Armazenamento de credenciais em variáveis de ambiente.
-- Exclusão de arquivos sensíveis do versionamento.
-- Separação de responsabilidades entre módulos.
-- Validação de dados com Pydantic.
-- Tratamento de erros de comunicação com a API.
-- Engenharia de prompts com regras de comportamento.
-- Fundamentação das respostas em documentos técnicos.
-- Controle de versão com Git.
+### Memória conversacional
+
+- Recuperação do contexto anterior.
+- Abertura de chamados utilizando informações anteriores.
+- Recuperação de protocolos pelo contexto.
+- Separação de sessões.
+- Tratamento de entradas vazias.
+- Encerramento do atendimento.
+
+Os testes automatizados serão implementados
+nas próximas etapas do projeto.
 
 ## Limitações atuais
 
-- Base de conhecimento reduzida, destinada à demonstração.
-- Dependência da disponibilidade e dos limites da API do Gemini.
-- Ausência de um limite de relevância na busca semântica.
-- As fontes recuperadas podem não corresponder integralmente
-  às fontes efetivamente utilizadas pelo modelo.
-- Necessidade de ampliar os testes de confiabilidade.
-- Agente de IA e automações ainda em desenvolvimento.
+- Base de conhecimento reduzida para demonstração.
+- Dependência da disponibilidade da API do Gemini.
+- Ausência de limite de relevância na busca semântica.
+- Fontes recuperadas não necessariamente correspondem
+  a todas as fontes efetivamente utilizadas pelo modelo.
+- Memória conversacional temporária.
+- Crescimento do histórico e do consumo de tokens.
+- Ausência de autenticação e autorização de usuários.
+- Prevenção de duplicidades baseada em instruções.
+- Necessidade de controles determinísticos de segurança.
+- Ausência de testes automatizados.
+
+O sistema é um protótipo de portfólio e ainda
+não está preparado para utilização em produção.
 
 ## Roadmap
 
@@ -381,9 +534,9 @@ prevista nas próximas etapas do projeto.
 | Configuração do ambiente e GitHub | Concluído |
 | Integração com LLMs | Concluído |
 | Prompt Engineering e Pydantic | Concluído |
-| RAG, embeddings e ChromaDB | Implementado |
-| Agente ReAct com LangChain | Em desenvolvimento |
-| API REST com FastAPI | Planejado |
+| RAG, embeddings e ChromaDB | Concluído |
+| Agente ReAct com LangChain | Concluído |
+| API REST com FastAPI | Próxima etapa |
 | Automação com n8n | Planejado |
 | Interface com Streamlit | Planejado |
 | Testes automatizados | Planejado |
@@ -391,15 +544,18 @@ prevista nas próximas etapas do projeto.
 
 ## Aprendizados
 
-O desenvolvimento deste projeto permite aplicar
-conhecimentos relacionados a:
-
 - Inteligência Artificial Generativa.
 - Large Language Models (LLMs).
 - Prompt Engineering.
 - Retrieval-Augmented Generation (RAG).
 - Embeddings e bancos de dados vetoriais.
 - Busca semântica.
+- Agentes de IA com abordagem ReAct.
+- Tool Calling.
+- LangChain e LangGraph.
+- Memória conversacional.
+- Persistência de dados com SQLite.
+- Guardrails para agentes de IA.
 - Integração com APIs.
 - Arquitetura modular de software.
 - Validação de dados.
