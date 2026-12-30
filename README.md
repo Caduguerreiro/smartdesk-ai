@@ -35,3 +35,29 @@ e automatizar processos de atendimento técnico.
 ## Status
 
 Em desenvolvimento.
+
+
+## Integração com inteligência artificial
+
+O projeto utiliza a API do Google Gemini para comunicação
+com modelos de linguagem (LLMs).
+
+### Funcionalidades implementadas
+
+- Integração com a API do Gemini.
+- Carregamento de variáveis de ambiente.
+- Configuração dinâmica do modelo de IA.
+- Função reutilizável para geração de respostas.
+- Gerenciamento de dependências com requirements.txt.
+
+### Executar o teste de integração
+
+1. Instale as dependências:
+
+   pip install -r requirements.txt
+
+2. Crie um arquivo .env com base no .env.example.
+3. Configure sua chave de API do Gemini.
+4. Execute:
+
+   python src/llm.py
