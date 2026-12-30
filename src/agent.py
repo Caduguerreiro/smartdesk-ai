@@ -6,6 +6,10 @@ from langchain.agents import create_agent
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.errors import GraphRecursionError
+from permissions import (
+    ticket_creation_authorized,
+    TicketCreationPermission
+)
 
 from prompts import AGENT_PROMPT
 from tools import TOOLS
@@ -36,14 +40,19 @@ agent = create_agent(
     checkpointer=memory
 )
 
-
-def run_agent(message: str, thread_id: str) -> dict:
+def run_agent(
+    message: str,
+    thread_id: str,
+    authorize_ticket_creation: bool = False
+) -> dict:
 
     if not message.strip():
         raise ValueError("A mensagem não pode estar vazia.")
 
     if not thread_id.strip():
-        raise ValueError("O identificador da conversa é obrigatório.")
+        raise ValueError(
+            "O identificador da conversa é obrigatório."
+        )
 
     config = {
         "configurable": {
@@ -58,31 +67,44 @@ def run_agent(message: str, thread_id: str) -> dict:
         previous_state.values.get("messages", [])
     )
 
-    result = agent.invoke(
-        {
-            "messages": [
-                {
-                    "role": "user",
-                    "content": message
-                }
-            ]
-        },
-        config=config
+    token = ticket_creation_authorized.set(
+    TicketCreationPermission(
+        authorize_ticket_creation
     )
+)
 
-    new_messages = result["messages"][previous_messages:]
+    try:
 
-    executed_tools = [
-        item.name
-        for item in new_messages
-        if item.type == "tool"
-    ]
+        result = agent.invoke(
+            {
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": message
+                    }
+                ]
+            },
+            config=config
+        )
 
-    return {
-        "thread_id": thread_id,
-        "resposta": result["messages"][-1].text,
-        "ferramentas_executadas": executed_tools
-    }
+        new_messages = result["messages"][previous_messages:]
+
+        executed_tools = [
+            item.name
+            for item in new_messages
+            if item.type == "tool"
+        ]
+
+        return {
+            "thread_id": thread_id,
+            "resposta": result["messages"][-1].text,
+            "ferramentas_executadas": executed_tools
+        }
+
+    finally:
+
+        ticket_creation_authorized.reset(token)
+
 
 
 if __name__ == "__main__":
@@ -116,9 +138,14 @@ if __name__ == "__main__":
                 print("Digite uma solicitação válida.")
                 continue
 
+            authorization = input(
+                "Autoriza registrar um chamado nesta solicitação? (s/N): "
+            ).strip().lower() == "s"
+
             result = run_agent(
-                message,
-                thread_id
+                message=message,
+                thread_id=thread_id,
+                authorize_ticket_creation=authorization
             )
 
             print("\nFerramentas executadas:")

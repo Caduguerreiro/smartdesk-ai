@@ -1,6 +1,7 @@
 import json
 
 from langchain_core.tools import tool
+from permissions import consume_ticket_creation_authorization
 
 from classifier import classify_ticket
 from rag import answer_question
@@ -42,6 +43,7 @@ def search_knowledge_base_tool(question: str) -> str:
     )
 
 
+
 @tool
 def create_ticket_tool(message: str) -> str:
     """
@@ -50,12 +52,32 @@ def create_ticket_tool(message: str) -> str:
     Classifica automaticamente a solicitação e retorna
     o número do protocolo gerado.
 
-    Utilize somente quando o usuário solicitar
-    explicitamente a abertura de um chamado.
+    A operação exige autorização explícita da aplicação.
     """
 
     if not message.strip():
-        return "A descrição do chamado não pode estar vazia."
+
+        return json.dumps(
+            {
+                "sucesso": False,
+                "mensagem": "A descrição não pode estar vazia."
+            },
+            ensure_ascii=False
+        )
+
+    if not consume_ticket_creation_authorization():
+
+        return json.dumps(
+            {
+                "sucesso": False,
+                "codigo": "AUTHORIZATION_REQUIRED",
+                "mensagem": (
+                    "A abertura do chamado não foi autorizada "
+                    "pela aplicação."
+                )
+            },
+            ensure_ascii=False
+        )
 
     initialize_database()
 
