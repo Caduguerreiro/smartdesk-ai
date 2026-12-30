@@ -1,0 +1,20 @@
+PROCEDIMENTO SW-001
+Problema: Aplicativo apresenta erros.
+
+1. Registrar a mensagem de erro.
+2. Verificar a versão do aplicativo.
+3. Verificar atualizações disponíveis.
+4. Reiniciar o aplicativo.
+5. Reproduzir o problema.
+6. Encaminhar as evidências à equipe técnica.
+
+PROCEDIMENTO SW-002
+Problema: Sistema corporativo indisponível.
+
+1. Identificar os usuários afetados.
+2. Verificar se a indisponibilidade é geral.
+3. Registrar o horário de início da falha.
+4. Consultar o status dos serviços.
+5. Acionar imediatamente a equipe responsável
+   em caso de indisponibilidade de serviço essencial.
+  

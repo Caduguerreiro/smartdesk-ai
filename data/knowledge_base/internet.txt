@@ -1,0 +1,19 @@
+PROCEDIMENTO NET-001
+Problema: Ausência de conexão com a internet.
+
+1. Verificar os cabos de rede.
+2. Verificar a conexão Wi-Fi.
+3. Testar o acesso em outro dispositivo.
+4. Verificar o status do roteador.
+5. Identificar se outros usuários estão afetados.
+6. Acionar o provedor ou suporte de infraestrutura.
+
+PROCEDIMENTO NET-002
+Problema: Lentidão na conexão.
+
+1. Realizar um teste de velocidade.
+2. Verificar aplicações consumindo largura de banda.
+3. Testar a conexão por cabo de rede.
+4. Verificar se a lentidão afeta outros dispositivos.
+5. Encaminhar ao suporte de infraestrutura.
+  

@@ -1,0 +1,18 @@
+PROCEDIMENTO AUTH-001
+Problema: Usuário esqueceu a senha.
+
+1. Orientar o usuário a acessar a recuperação de senha.
+2. Solicitar a confirmação de identidade pelo canal oficial.
+3. Orientar a criação de uma nova senha.
+4. Nunca solicitar a senha atual do usuário.
+5. Encaminhar ao suporte caso a recuperação falhe.
+
+PROCEDIMENTO AUTH-002
+Problema: Conta bloqueada.
+
+1. Identificar a mensagem apresentada no login.
+2. Verificar se houve tentativas consecutivas de acesso.
+3. Orientar a recuperação pelo canal oficial.
+4. Encaminhar ao administrador responsável.
+5. Não desativar mecanismos de segurança.
+  

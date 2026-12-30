@@ -1,0 +1,19 @@
+PROCEDIMENTO HW-001
+Problema: Computador não liga.
+
+1. Verificar a conexão com a tomada.
+2. Verificar o cabo de alimentação.
+3. Testar outra tomada em condições seguras.
+4. Verificar se existem indicadores luminosos.
+5. Não desmontar o equipamento.
+6. Encaminhar ao suporte de hardware.
+
+PROCEDIMENTO HW-002
+Problema: Computador com desempenho lento.
+
+1. Verificar o consumo de CPU e memória.
+2. Identificar aplicações com consumo elevado.
+3. Verificar o espaço disponível em disco.
+4. Salvar os arquivos antes de reiniciar.
+5. Encaminhar ao suporte caso a lentidão persista.
+  

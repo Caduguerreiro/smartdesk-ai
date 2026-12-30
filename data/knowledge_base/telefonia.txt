@@ -1,0 +1,20 @@
+PROCEDIMENTO TEL-001
+Problema: Falha na realização de chamadas.
+
+1. Verificar a conectividade com a internet.
+2. Verificar se o ramal está registrado no servidor SIP.
+3. Confirmar se o número está ativo.
+4. Reiniciar o aplicativo de telefonia.
+5. Realizar uma chamada de teste.
+6. Caso o problema persista, encaminhar ao suporte técnico.
+
+PROCEDIMENTO TEL-002
+Problema: Falha no recebimento de chamadas.
+
+1. Verificar o status do ramal.
+2. Verificar as configurações de encaminhamento.
+3. Confirmar se o aplicativo está conectado.
+4. Verificar as permissões de notificações.
+5. Realizar uma chamada de entrada para teste.
+6. Encaminhar ao suporte caso a falha persista.
+  

@@ -20,3 +20,5 @@ chroma_db/
 # Tests
 .pytest_cache/
 .coverage
+
+data/chroma_db/
