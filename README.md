@@ -61,3 +61,26 @@ com modelos de linguagem (LLMs).
 4. Execute:
 
    python src/llm.py
+
+
+## Classificação inteligente de chamados
+
+O SmartDesk AI utiliza técnicas de Prompt Engineering
+para interpretar e classificar solicitações de suporte técnico.
+
+### Funcionalidades implementadas
+
+- Classificação automática por categoria e prioridade.
+- Identificação da quantidade de usuários afetados.
+- Geração automática de resumos.
+- Identificação da necessidade de atendimento humano.
+- Geração de saídas estruturadas (Structured Outputs).
+- Validação de dados utilizando Pydantic.
+- Tratamento de erros da API e de validação.
+- Separação de responsabilidades entre os módulos.
+
+### Executar o classificador
+
+```bash
+python src/classifier.py
+```

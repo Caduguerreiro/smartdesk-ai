@@ -1,6 +1,8 @@
 import os
 from google import genai
+from google.genai import types
 from dotenv import load_dotenv
+from pydantic import BaseModel
 
 load_dotenv()
 
@@ -13,10 +15,23 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
-def generate_response(prompt: str) -> str:
+def generate_response(
+    prompt: str,
+    schema: type[BaseModel] | None = None
+) -> str:
+
+    config = None
+
+    if schema is not None:
+        config = types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=schema
+        )
+
     response = client.models.generate_content(
         model=model,
-        contents=prompt
+        contents=prompt,
+        config=config
     )
 
     return response.text or ""
