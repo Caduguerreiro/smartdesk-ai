@@ -1,0 +1,562 @@
+{
+  "name": "SmartDesk AI - Triagem de Chamados",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "smartdesk-ticket",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -640,
+        0
+      ],
+      "id": "d0cd9df3-b989-4e0f-b7e9-434cd6d21e52",
+      "name": "Webhook",
+      "webhookId": "c2e047af-b01f-4e28-b009-3540eec7e68a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "ac7d4a50-bcb2-4065-92f0-be62a038d4b6",
+              "leftValue": "={{ typeof $json.body?.message === 'string' ? $json.body.message.trim() : '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -416,
+        0
+      ],
+      "id": "926097dd-dbde-4245-a016-99a639954a39",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/classify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message",
+              "value": "={{ $json.body.message.trim() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -208,
+        -208
+      ],
+      "id": "f4231ac1-6b33-4fb8-b739-31cb0e4341bf",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "MAMg6S6v2F6Hoe5G",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "Crítica",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bbe135e0-683b-4e6b-8344-55557e5ff39a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Crítica"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "5b9be533-f410-4b4c-b28e-1b4edeb0626f",
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "Alta",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Alta"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "00f4b8a3-1ec7-476d-91de-8dbac7ebffbf",
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "Média",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Média"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "c1b38c30-f0d0-4d6e-9ad3-69b76babd69a",
+                    "leftValue": "={{ $json.prioridade }}",
+                    "rightValue": "Baixa",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Baixa"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -16,
+        -416
+      ],
+      "id": "0f532c35-1bf1-4f4f-ae24-b30ea5a245d9",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48e9eee7-61e5-4e6d-8ebe-943c722094a0",
+              "name": "equipe_responsavel",
+              "value": "Suporte Nível 2",
+              "type": "string"
+            },
+            {
+              "id": "cfb12fa0-4d74-4c4e-98e1-12b8b4da072d",
+              "name": "acao",
+              "value": "Escalonamento imediato",
+              "type": "string"
+            },
+            {
+              "id": "226ed9a5-ef3e-4cf8-aa85-00b4bd31201a",
+              "name": "status",
+              "value": "Aguardando atendimento",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        304,
+        -576
+      ],
+      "id": "af56d1b8-49aa-4957-b575-1081b323b602",
+      "name": "Atendimento Crítico"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb59e015-3090-4471-b00b-d5fb1538fe04",
+              "name": "equipe_responsavel",
+              "value": "Suporte Nível 2",
+              "type": "string"
+            },
+            {
+              "id": "d5649ce4-a881-4f9b-aba7-62ac52d8960b",
+              "name": "acao",
+              "value": "Atendimento prioritário",
+              "type": "string"
+            },
+            {
+              "id": "177585d6-dc51-4ecd-a7d4-a11222130cd7",
+              "name": "status",
+              "value": "Aguardando atendimento",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        304,
+        -416
+      ],
+      "id": "c7c615be-bbf0-423d-871e-ec05a20197cc",
+      "name": "Atendimento Alta"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "371f13b6-8ba0-4f5b-8d87-3b751179bbed",
+              "name": "equipe_responsavel",
+              "value": "Suporte Nível 1",
+              "type": "string"
+            },
+            {
+              "id": "df379122-8bc2-4732-8c6c-55e88f0e2f8e",
+              "name": "acao",
+              "value": "Atendimento padrão",
+              "type": "string"
+            },
+            {
+              "id": "c527a761-5839-4032-836b-5381c14fc5f2",
+              "name": "status",
+              "value": "\tAguardando atendimento",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        304,
+        -256
+      ],
+      "id": "53c425bf-15ae-4672-8e6c-f30db4a2029d",
+      "name": "Atendimento Média"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d63fa028-d51d-483c-af0d-6c99bc94d275",
+              "name": "equipe_responsavel",
+              "value": "suporte Nível 1",
+              "type": "string"
+            },
+            {
+              "id": "1032eb87-2791-47e4-8ccb-5f5e8c4c118c",
+              "name": "acao",
+              "value": "Atendimento de rotina",
+              "type": "string"
+            },
+            {
+              "id": "069ef693-93b4-4fb9-8c6a-71b4c5eb7d0f",
+              "name": "status",
+              "value": "Aguardando atendimento",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        304,
+        -112
+      ],
+      "id": "f360bdd6-c024-49b9-9d77-085cf52b27fc",
+      "name": "Atendimento Baixa"
+    },
+    {
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        -320
+      ],
+      "id": "f6e2c5d2-17c3-4a54-baa8-d76f6660b3e6",
+      "name": "Resposta de Sucesso"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"sucesso\": false,\n  \"erro\": \"Mensagem invalida.\",\n  \"detalhes\": \"O campo message deve ser um texto nao vazio.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -176,
+        64
+      ],
+      "id": "13daf105-b622-4f82-9308-f6f64108d3d8",
+      "name": "Resposta de Erro"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"sucesso\": false,\n  \"erro\": \"Falha no processamento do chamado.\",\n  \"detalhes\": \"Nao foi possivel concluir a classificacao.\"\n}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -64,
+        -80
+      ],
+      "id": "ce7fa203-93a8-4ea8-8194-72999f138d2e",
+      "name": "Erro na API"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"sucesso\": false,\n  \"erro\": \"Prioridade invalida.\",\n  \"detalhes\": \"A classificacao retornou uma prioridade nao reconhecida.\"\n}",
+        "options": {
+          "responseCode": 502
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        304,
+        80
+      ],
+      "id": "db1c47db-1354-4808-a574-8f0240ba4a47",
+      "name": "Prioridade Inválida"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resposta de Erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erro na API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Atendimento Crítico",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Atendimento Alta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Atendimento Média",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Atendimento Baixa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prioridade Inválida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atendimento Crítico": {
+      "main": [
+        [
+          {
+            "node": "Resposta de Sucesso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atendimento Alta": {
+      "main": [
+        [
+          {
+            "node": "Resposta de Sucesso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atendimento Média": {
+      "main": [
+        [
+          {
+            "node": "Resposta de Sucesso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atendimento Baixa": {
+      "main": [
+        [
+          {
+            "node": "Resposta de Sucesso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "79284cbc-ff91-4e72-825b-531ce058102a",
+  "meta": {
+    "instanceId": "17e9f0ea5f91776ffcf0b6c48ac5ca7b7b5ecd1d7814c5003e68c2ba1c6cc1a3"
+  },
+  "nodeGroups": [],
+  "id": "rBE6UFxRZKMmAAtA",
+  "tags": []
+}
